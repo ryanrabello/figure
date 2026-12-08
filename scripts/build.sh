@@ -26,11 +26,14 @@ if [ -z "${README_ONLY:-}" ]; then
   for d in "${dirs[@]}"; do
     d="${d%/}"; item="$(basename "$d")"; src="$d/$item.scad"
     [ -f "$src" ] || { echo "skip $d (no $item.scad)"; continue; }
+    # Optional "// @scales: 50 100" line limits which scales a model exports.
+    only="$(sed -n 's|^// *@scales: *||p' "$src" | head -1)"
     for s in $SCALES; do
+      if [ -n "$only" ] && ! grep -qw "$s" <<<"$only"; then continue; fi
       echo "== $item 1:$s"
       "${OSC[@]}" -q -D "SCALE=$s" -o "$d/${item}_1-$s.stl" "$src"
-      if [ "$s" = 50 ];  then "${PNG_OSC[@]}" -q -D "SCALE=$s" $CAM --render -o "$d/preview.png" "$src"; fi
-      if [ "$s" = 200 ]; then "${PNG_OSC[@]}" -q -D "SCALE=$s" $CAM --render -o "$d/preview_small.png" "$src"; fi
+      if [ "$s" = 50 ];  then "${PNG_OSC[@]}" -q -D "SCALE=$s" -D PREVIEW=true $CAM --render -o "$d/preview.png" "$src"; fi
+      if [ "$s" = 200 ]; then "${PNG_OSC[@]}" -q -D "SCALE=$s" -D PREVIEW=true $CAM --render -o "$d/preview_small.png" "$src"; fi
     done
   done
 fi
@@ -41,6 +44,7 @@ import os, re, glob
 CATS = [("residential", "Residential"),
         ("kitchen_bath", "Kitchen & Bath"),
         ("people_entourage", "People & Entourage"),
+        ("decor", "Shelf Decor & Accessories"),
         ("office_industrial", "Office, Commercial & Industrial")]
 COLS = 4
 

@@ -89,3 +89,41 @@ module bed_label(name, short, w, l) {
         text(txt, size = size, font = "Liberation Sans:style=Bold",
              halign = "center", valign = "center");
 }
+
+// ---------------------------------------------------------------------------
+// Print orientation. build.sh renders preview PNGs with -D PREVIEW=true, so
+// previews show the model upright while the STL is exported print-ready.
+PREVIEW = false;
+
+// Lay a model on its back for printing: the back face (plane y = d) goes to
+// the bed and the front (y = 0) faces up. Upright in previews.
+module lay_on_back(d) {
+    if (PREVIEW) children();
+    else translate([0, 0, d]) rotate([-90, 0, 0]) children();
+}
+
+// ---------------------------------------------------------------------------
+// Fit system (real inches, fixed at every scale). Shelving keeps these clear
+// openings whatever its panel thickness, and accessories are sized to fit
+// them, so any piece drops into any slot.
+
+// Bookcase: each opening is 33 wide, 12.5 tall and 11 deep.
+SHELF_OPEN_W = 33;
+SHELF_OPEN_H = 12.5;
+SHELF_OPEN_D = 11;
+// Shelf accessories (books, vases, decor): at most 11 tall and 10 deep.
+// Width is free (a whole row may be up to SHELF_OPEN_W).
+SHELF_ITEM_MAX_H = 11;
+SHELF_ITEM_MAX_D = 10;
+
+// Pallet rack bay: 92 clear between uprights, 44 clear per level, 42 deep.
+RACK_OPEN_W = 92;
+RACK_OPEN_H = 44;
+RACK_OPEN_D = 42;
+// Pallet loads: GMA pallet 40 wide x 48 deep (overhangs the 42-deep deck
+// front and back like a real rack), total height at most 40. Two fit side by
+// side per level.
+PALLET_W = 40;
+PALLET_D = 48;
+PALLET_H = 5.5;
+RACK_LOAD_MAX_H = 40;

@@ -13,6 +13,16 @@ Full design decisions live in `PLAN.md`; read it before adding models.
   CAL KING; short codes T/TXL/F/Q/K/CK when space is tight).
 - People are stylized faceless silhouettes.
 - No multi-item print plates; individual STLs only.
+- Every edge is chamfered with lib's `cbox()`/`ccyl()`, so nothing is pointy.
+- Shelving is modular, like a toy. Shelves (bookcase, pallet rack) are printed
+  empty, and books, decor and pallet loads are separate models. They fit
+  together through the fit constants in `lib/figure.scad` (SHELF_*, RACK_*,
+  PALLET_*). Keep those clear openings exact.
+- Print orientation: export STLs print-ready. Use `lay_on_back(d)` for shelving
+  (shelves face up). Previews render upright via `-D PREVIEW=true`.
+- A `// @name:` line sets the README name. A `// @scales: 50` line limits which
+  scales are exported (small accessories are 1:50 only).
+- Validate with `python3 scripts/check.py`: watertight, one body, flat bottom.
 
 ## Layout
 - `lib/` shared modules.
@@ -20,6 +30,7 @@ Full design decisions live in `PLAN.md`; read it before adding models.
   `<item>_1-200.stl`, `<item>_1-100.stl`, `<item>_1-50.stl` (committed),
   `preview.png` (1:50 detailed) and `preview_small.png` (1:200).
 - `scripts/build.sh` regenerates STLs, previews and the README grid.
+- Categories: residential, kitchen_bath, people_entourage, decor, office_industrial.
 - README: image grid grouped by category (HTML table, image + name in one cell,
   name links to the model folder), showing 1:50 previews only, plus a short
   "small-scale examples" section of 1:200 previews.
