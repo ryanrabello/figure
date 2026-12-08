@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Export STLs + previews for every model, then regenerate README.md.
+#
+#   ./scripts/build.sh                       # all models, all scales
+#   SCALES="50" ./scripts/build.sh           # only 1:50
+#   ./scripts/build.sh models/residential/bed_queen   # one model
+#   README_ONLY=1 ./scripts/build.sh         # just regenerate README
+#   NO_README=1 ./scripts/build.sh ...       # skip README regeneration
+#
+# Needs openscad (and xvfb-run on headless machines for PNG previews).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+SCALES="${SCALES:-200 100 50}"
+OSC=(openscad)
+if [ -z "${DISPLAY:-}" ] && command -v xvfb-run >/dev/null; then
+  PNG_OSC=(xvfb-run -a openscad)
+else
+  PNG_OSC=(openscad)
+fi
+CAM="--camera=0,0,0,55,0,30,0 --viewall --autocenter --projection=p --colorscheme=Tomorrow --imgsize=600,600"
+
+if [ $# -gt 0 ]; then dirs=("$@"); else mapfile -t dirs < <(find models -mindepth 2 -maxdepth 2 -type d | sort); fi
+
+if [ -z "${README_ONLY:-}" ]; then
+  for d in "${dirs[@]}"; do
+    d="${d%/}"; item="$(basename "$d")"; src="$d/$item.scad"
+    [ -f "$src" ] || { echo "skip $d (no $item.scad)"; continue; }
+    for s in $SCALES; do
+      echo "== $item 1:$s"
+      "${OSC[@]}" -q -D "SCALE=$s" -o "$d/${item}_1-$s.stl" "$src"
+      if [ "$s" = 50 ];  then "${PNG_OSC[@]}" -q -D "SCALE=$s" $CAM --render -o "$d/preview.png" "$src"; fi
+      if [ "$s" = 200 ]; then "${PNG_OSC[@]}" -q -D "SCALE=$s" $CAM --render -o "$d/preview_small.png" "$src"; fi
+    done
+  done
+fi
+
+[ -n "${NO_README:-}" ] && exit 0
+python3 - <<'PY'
+import os, re, glob
+CATS = [("residential", "Residential"),
+        ("kitchen_bath", "Kitchen & Bath"),
+        ("people_entourage", "People & Entourage"),
+        ("office_industrial", "Office, Commercial & Industrial")]
+COLS = 4
+
+def name_of(d):
+    item = os.path.basename(d)
+    try:
+        m = re.search(r"//\s*@name:\s*(.+)", open(f"{d}/{item}.scad").read())
+        if m: return m.group(1).strip()
+    except OSError: pass
+    return item.replace("_", " ").title()
+
+def grid(cells):
+    if not cells: return "_coming soon_\n"
+    rows = ["<table>"]
+    for i in range(0, len(cells), COLS):
+        rows.append("<tr>")
+        rows += cells[i:i+COLS]
+        rows.append("</tr>")
+    rows.append("</table>")
+    return "\n".join(rows) + "\n"
+
+def cell(d, img):
+    return (f'  <td align="center" width="25%"><img src="{d}/{img}" width="160"><br>'
+            f'<a href="{d}">{name_of(d)}</a></td>')
+
+out = open("README.md").read().split("<!-- GENERATED -->")[0].rstrip() + "\n\n<!-- GENERATED -->\n"
+small = []
+for key, title in CATS:
+    ds = sorted(d for d in glob.glob(f"models/{key}/*") if os.path.isdir(d))
+    big = [cell(d, "preview.png") for d in ds if os.path.exists(f"{d}/preview.png")]
+    small += [cell(d, "preview_small.png") for d in ds if os.path.exists(f"{d}/preview_small.png")][:2]
+    out += f"\n## {title}\n{grid(big)}"
+out += ("\n## Small-scale examples (1:200)\nAt 1:100 and 1:200, models are simplified "
+        "to blocks so they print cleanly with a 0.4 mm nozzle.\n\n" + grid(small))
+out += "\n## Building\n```bash\n./scripts/build.sh\n```\nRequires OpenSCAD (and `xvfb-run` on headless Linux for previews).\n"
+open("README.md", "w").write(out)
+print("README.md updated")
+PY
