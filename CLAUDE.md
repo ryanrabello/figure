@@ -31,7 +31,7 @@ Full design decisions live in `PLAN.md`; read it before adding models.
   `<item>_1-200.stl`, `<item>_1-100.stl`, `<item>_1-50.stl` (committed),
   `preview.png` (1:50 detailed) and `preview_small.png` (1:200).
 - `scripts/build.sh` regenerates STLs, previews and the README grid.
-- Categories: residential, kitchen_bath, people_entourage, decor, office_industrial.
+- Categories: residential, kitchen_bath, people_entourage, decor, school, office_industrial.
 - README: image grid grouped by category (HTML table, image + name in one cell,
   name links to the model folder), showing 1:50 previews only, plus a short
   "small-scale examples" section of 1:200 previews.
