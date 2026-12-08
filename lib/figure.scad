@@ -127,3 +127,11 @@ PALLET_W = 40;
 PALLET_D = 48;
 PALLET_H = 5.5;
 RACK_LOAD_MAX_H = 40;
+
+// ---------------------------------------------------------------------------
+// Multi-part kits (a "// @parts: a b c" line in the model). build.sh exports
+// each part with -D PART="a"; PART = "all" shows the assembly (previews).
+PART = "all";
+// Printed clearance per side for parts that slide together (peg in hole),
+// in mm, NOT scaled.
+FIT_CLEARANCE = 0.2;

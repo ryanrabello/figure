@@ -20,6 +20,7 @@ Full design decisions live in `PLAN.md`; read it before adding models.
   PALLET_*). Keep those clear openings exact.
 - Print orientation: export STLs print-ready. Use `lay_on_back(d)` for shelving
   (shelves face up). Previews render upright via `-D PREVIEW=true`.
+- Kits: a `// @parts: trunk tier1 ...` line exports one STL per part (`-D PART=...`); `PART="all"` is the assembled preview. Sliding fits use `FIT_CLEARANCE` (0.2 mm per side, unscaled).
 - A `// @name:` line sets the README name. A `// @scales: 50` line limits which
   scales are exported (small accessories are 1:50 only).
 - Validate with `python3 scripts/check.py`: watertight, one body, flat bottom.

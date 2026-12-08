@@ -31,7 +31,17 @@ if [ -z "${README_ONLY:-}" ]; then
     for s in $SCALES; do
       if [ -n "$only" ] && ! grep -qw "$s" <<<"$only"; then continue; fi
       echo "== $item 1:$s"
-      "${OSC[@]}" -q -D "SCALE=$s" -o "$d/${item}_1-$s.stl" "$src"
+      # Optional "// @parts: trunk tier1 ..." line: a multi-part kit. Each part
+      # exports as <item>_<part>_1-<s>.stl via -D PART="<part>". Previews use
+      # the default PART ("all", i.e. assembled).
+      parts="$(sed -n 's|^// *@parts: *||p' "$src" | head -1)"
+      if [ -n "$parts" ]; then
+        for p in $parts; do
+          "${OSC[@]}" -q -D "SCALE=$s" -D "PART=\"$p\"" -o "$d/${item}_${p}_1-$s.stl" "$src"
+        done
+      else
+        "${OSC[@]}" -q -D "SCALE=$s" -o "$d/${item}_1-$s.stl" "$src"
+      fi
       if [ "$s" = 50 ];  then "${PNG_OSC[@]}" -q -D "SCALE=$s" -D PREVIEW=true $CAM --render -o "$d/preview.png" "$src"; fi
       if [ "$s" = 200 ]; then "${PNG_OSC[@]}" -q -D "SCALE=$s" -D PREVIEW=true $CAM --render -o "$d/preview_small.png" "$src"; fi
     done
