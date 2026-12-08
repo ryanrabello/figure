@@ -11,7 +11,7 @@ Full design decisions live in `PLAN.md`; read it before adding models.
 - Detail is scale-driven: abstract at 1:200/1:100, detailed at 1:50.
 - Only beds get debossed underside labels (TWIN, TWIN XL, FULL, QUEEN, KING,
   CAL KING; short codes T/TXL/F/Q/K/CK when space is tight).
-- People are stylized faceless silhouettes.
+- People are stylized faceless silhouettes. Print upright on a base disc. People (only) may need tree supports when a pose requires it (seated, wheelchair); prefer support-free, and mark ones that need supports with a `// @supports: tree` line, which the README shows as "(supports)".
 - No multi-item print plates; individual STLs only.
 - Every edge is chamfered with lib's `cbox()`/`ccyl()`, so nothing is pointy.
 - Shelving is modular, like a toy. Shelves (bookcase, pallet rack) are printed

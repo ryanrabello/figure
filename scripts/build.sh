@@ -76,9 +76,15 @@ def grid(cells):
     rows.append("</table>")
     return "\n".join(rows) + "\n"
 
+def needs_supports(d):
+    item = os.path.basename(d)
+    try: return "@supports" in open(f"{d}/{item}.scad").read()
+    except OSError: return False
+
 def cell(d, img):
+    tag = " <sub>(supports)</sub>" if needs_supports(d) else ""
     return (f'  <td align="center" width="25%"><img src="{d}/{img}" width="160"><br>'
-            f'<a href="{d}">{name_of(d)}</a></td>')
+            f'<a href="{d}">{name_of(d)}</a>{tag}</td>')
 
 out = open("README.md").read().split("<!-- GENERATED -->")[0].rstrip() + "\n\n<!-- GENERATED -->\n"
 small = []
