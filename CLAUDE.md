@@ -15,9 +15,14 @@ Full design decisions live in `PLAN.md`; read it before adding models.
 - No multi-item print plates; individual STLs only.
 
 ## Layout
-- `lib/` shared modules, `models/<category>/<item>.scad`
-- `stl/<scale>/<category>/<item>.stl` (committed), `images/<item>.png`
-- `scripts/build.sh` regenerates STLs, PNG screenshots and the README table.
+- `lib/` shared modules.
+- One folder per model: `models/<category>/<item>/` holds `<item>.scad`,
+  `<item>_1-200.stl`, `<item>_1-100.stl`, `<item>_1-50.stl` (committed),
+  `preview.png` (1:50 detailed) and `preview_small.png` (1:200).
+- `scripts/build.sh` regenerates STLs, previews and the README grid.
+- README: image grid grouped by category (HTML table, image + name in one cell,
+  name links to the model folder), showing 1:50 previews only, plus a short
+  "small-scale examples" section of 1:200 previews.
 
 ## Workflow
 - After adding/changing a model, run `scripts/build.sh` and commit sources,
