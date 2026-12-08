@@ -93,6 +93,13 @@ for key, title in CATS:
     big = [cell(d, "preview.png") for d in ds if os.path.exists(f"{d}/preview.png")]
     small += [cell(d, "preview_small.png") for d in ds if os.path.exists(f"{d}/preview_small.png")][:2]
     out += f"\n## {title}\n{grid(big)}"
+scenes = sorted(glob.glob("docs/scenes/*.png"))
+if scenes:
+    cells = [f'  <td align="center" width="25%"><img src="{p}" width="200"><br>'
+             f'{os.path.splitext(os.path.basename(p))[0].replace("_", " ").title()}</td>' for p in scenes]
+    out += ("\n## Mix & match\nShelving prints empty. Books, decor and pallet loads are separate "
+            "pieces sized to drop into any slot, so you can restyle a shelf like a toy. "
+            "Regenerate with `python3 scripts/scenes.py`.\n\n" + grid(cells))
 out += ("\n## Small-scale examples (1:200)\nAt 1:100 and 1:200, models are simplified "
         "to blocks so they print cleanly with a 0.4 mm nozzle.\n\n" + grid(small))
 out += "\n## Building\n```bash\n./scripts/build.sh\n```\nRequires OpenSCAD (and `xvfb-run` on headless Linux for previews).\n"
