@@ -7,7 +7,20 @@ that page's license. Some are paid, and many don't allow resale.
 Most are made at display or prop size, so scale them in your slicer. At 1:50
 the real size is divided by 50.
 
-## Valorant (Riot Games fan models)
+## Valorant: free and simple (start here)
+
+| Item | Link | License / notes |
+|---|---|---|
+| Spike (single STL, simple) | [Thingiverse: Frojj123](https://www.thingiverse.com/thing:4326719/files) | CC BY, so credit the author. One file. |
+| Spike, glow core | [MakerWorld: Layerse](https://makerworld.com/en/models/1754335-fluorescent-valorant-spike) | Free; ~3 h print; core in glow PLA |
+| Spike + defuser | [MakerWorld: CFH](https://makerworld.com/en/models/957550-valorant-spike-valorant-defuser) | Free, personal use only (no sharing or selling) |
+| Spike + defuser | [Printables: Matyáš Flek](https://www.printables.com/model/107292-spike-and-defuser-valorant) | Free; fan work under Riot's fan-content policy |
+| Radianite crate | [MakerWorld: El ingeniector](https://makerworld.com/en/models/574831) | Free, personal use only |
+| Radianite crate storage box | [MakerWorld: tvonk](https://makerworld.com/en/models/577882-valorant-radianite-crate-storage-box) | Free; 75 mm cube, 2 plates, green parts glued in |
+| Radianite + R-Points coins | [MakerWorld: SakurakiL](https://makerworld.com/en/models/2570020-valorant-series-1-radianite-r-points-four-versions) | Free; includes a single-colour version |
+| More free Valorant prints | [PropBuilds library](https://propbuilds.com/pages/valorant-print-library) | Index linking to Printables |
+
+## Valorant: other (mostly paid or detailed)
 
 | Item | Link | Notes |
 |---|---|---|
