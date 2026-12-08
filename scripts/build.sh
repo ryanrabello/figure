@@ -104,6 +104,8 @@ if scenes:
             "Regenerate with `python3 scripts/scenes.py`.\n\n" + grid(cells))
 out += ("\n## Small-scale examples (1:200)\nAt 1:100 and 1:200, models are simplified "
         "to blocks so they print cleanly with a 0.4 mm nozzle.\n\n" + grid(small))
+if os.path.exists("docs/EXTERNAL_MODELS.md"):
+    out += "\n## More models elsewhere\nLinks to other people's STLs (not stored here): [docs/EXTERNAL_MODELS.md](docs/EXTERNAL_MODELS.md).\n"
 out += "\n## Building\n```bash\n./scripts/build.sh\n```\nRequires OpenSCAD (and `xvfb-run` on headless Linux for previews).\n"
 open("README.md", "w").write(out)
 print("README.md updated")
