@@ -89,12 +89,17 @@ def cell(d, img):
             f'<a href="{d}">{name_of(d)}</a>{tag}</td>')
 
 out = open("README.md").read().split("<!-- GENERATED -->")[0].rstrip() + "\n\n<!-- GENERATED -->\n"
-small = []
+SMALL_MAX = 8   # 1:200 examples shown, picked round-robin across categories
+small_by_cat = []
 for key, title in CATS:
     ds = sorted(d for d in glob.glob(f"models/{key}/*") if os.path.isdir(d))
     big = [cell(d, "preview.png") for d in ds if os.path.exists(f"{d}/preview.png")]
-    small += [cell(d, "preview_small.png") for d in ds if os.path.exists(f"{d}/preview_small.png")][:2]
+    small_by_cat.append([cell(d, "preview_small.png") for d in ds if os.path.exists(f"{d}/preview_small.png")])
     out += f"\n## {title}\n{grid(big)}"
+small = []
+while len(small) < SMALL_MAX and any(small_by_cat):
+    for lst in small_by_cat:
+        if lst and len(small) < SMALL_MAX: small.append(lst.pop(0))
 scenes = sorted(glob.glob("docs/scenes/*.png"))
 if scenes:
     cells = [f'  <td align="center" width="25%"><img src="{p}" width="200"><br>'
@@ -103,10 +108,18 @@ if scenes:
             "pieces sized to drop into any slot, so you can restyle a shelf like a toy. "
             "Regenerate with `python3 scripts/scenes.py`.\n\n" + grid(cells))
 out += ("\n## Small-scale examples (1:200)\nAt 1:100 and 1:200, models are simplified "
-        "to blocks so they print cleanly with a 0.4 mm nozzle.\n\n" + grid(small))
+        "to blocks so they print cleanly with a 0.4 mm nozzle. A few are prebuilt at 1:200; "
+        "build any other model at that scale with `SCALES=\"200\" ./scripts/build.sh models/<category>/<item>`.\n\n" + grid(small))
 if os.path.exists("docs/EXTERNAL_MODELS.md"):
     out += "\n## More models elsewhere\nLinks to other people's STLs (not stored here): [docs/EXTERNAL_MODELS.md](docs/EXTERNAL_MODELS.md).\n"
-out += "\n## Building\n```bash\n./scripts/build.sh\n```\nRequires OpenSCAD (and `xvfb-run` on headless Linux for previews).\n"
+out += ("\n## Building\n```bash\n"
+        "SCALES=\"50\" ./scripts/build.sh                     # STLs + previews + README (1:50 only)\n"
+        "./scripts/build.sh models/residential/bed_queen     # one model, all scales\n"
+        "README_ONLY=1 ./scripts/build.sh                    # just regenerate this README\n"
+        "python3 scripts/check.py                            # printability check of every STL\n"
+        "python3 scripts/scenes.py                           # re-render the mix & match scenes\n"
+        "```\nNeeds OpenSCAD (and `xvfb-run` on headless Linux for previews); "
+        "`check.py` and `scenes.py` also need Python `trimesh` (`pip install trimesh scipy networkx`).\n")
 open("README.md", "w").write(out)
 print("README.md updated")
 PY
