@@ -17,7 +17,11 @@ Full design decisions live in `PLAN.md`; read it before adding models.
 - People are stylized faceless silhouettes. Print upright on a base disc. All
   current poses (incl. sitting, wheelchair) print support-free. People (only)
   may use tree supports if a future pose truly needs them; mark those with a
-  `// @supports: tree` line, which the README shows as "(supports)".
+  `// @supports: tree` line, which the README shows as "(supports)". Pose code
+  lives in `lib/people.scad` plus `lib/people_p1/p2/p3.scad`; dogs in `lib/dog.scad`.
+- Seated/lying poses match the seat heights of the actual furniture models
+  (toilet, chairs, sofa, bed edge, bar stool). Swimmers and floats are cut flat
+  at the waterline to sit on the pools' water.
 - No multi-item print plates; individual STLs only.
 - Every edge is chamfered with lib's `cbox()`/`ccyl()`, so nothing is pointy.
 - Shelving is modular, like a toy. Shelves (bookcase, pallet rack) are printed
@@ -45,6 +49,8 @@ Full design decisions live in `PLAN.md`; read it before adding models.
   `<!-- GENERATED -->`; the intro above it is hand-written, incl. model counts).
 - `scripts/scenes.py` renders the "Mix & match" shelf scenes to `docs/scenes/`
   (delete `.scene_cache/` first if shelving/decor/pallet models changed).
+  `docs/scenes/seated_*.png` are static seated-fit renders (not from scenes.py;
+  keep them); build.sh shows them under "Seated figures on real furniture".
 - `docs/EXTERNAL_MODELS.md`: links-only list of other people's STLs.
 - Categories: residential, kitchen_bath, people_entourage, decor, school, arena, gym, pool,
   office_industrial (titles/order in build.sh's `CATS`). Arena props are ORIGINAL designs, never replicas of any game's assets.

@@ -102,13 +102,27 @@ small = []
 while len(small) < SMALL_MAX and any(small_by_cat):
     for lst in small_by_cat:
         if lst and len(small) < SMALL_MAX: small.append(lst.pop(0))
+def scene_cells(paths, label):
+    return [f'  <td align="center" width="25%"><img src="{p}" width="200"><br>{label(p)}</td>' for p in paths]
+stem = lambda p: os.path.splitext(os.path.basename(p))[0]
 scenes = sorted(glob.glob("docs/scenes/*.png"))
-if scenes:
-    cells = [f'  <td align="center" width="25%"><img src="{p}" width="200"><br>'
-             f'{os.path.splitext(os.path.basename(p))[0].replace("_", " ").title()}</td>' for p in scenes]
+# seated_*.png are static fit renders (not made by scenes.py): a seated pose on
+# the furniture it was sized for. Shown in their own section.
+seated = [p for p in scenes if stem(p).startswith("seated_")]
+shelves = [p for p in scenes if p not in seated]
+if shelves:
     out += ("\n## Mix & match\nShelving prints empty. Books, decor and pallet loads are separate "
             "pieces sized to drop into any slot, so you can restyle a shelf like a toy. "
-            "Regenerate with `python3 scripts/scenes.py`.\n\n" + grid(cells))
+            "Regenerate with `python3 scripts/scenes.py`.\n\n"
+            + grid(scene_cells(shelves, lambda p: stem(p).replace("_", " ").title())))
+SEATED = {"bar_stool": "On a bar stool", "bed_edge": "On the edge of a bed",
+          "sleeping_bed": "Sleeping in bed", "sofa_lounging": "Lounging on the sofa",
+          "thinking_dining_chair": "Thinking, on a dining chair", "toilet": "On the toilet"}
+if seated:
+    out += ("\n## Seated figures on real furniture\nThe sitting and lying poses are sized to the "
+            "seat heights of the furniture in this set, so they sit (or sleep) right on it. "
+            "These are fit-check renders.\n\n"
+            + grid(scene_cells(seated, lambda p: SEATED.get(stem(p)[7:], stem(p)[7:].replace("_", " ").capitalize()))))
 out += ("\n## Small-scale examples (1:200)\nAt 1:100 and 1:200, models are simplified "
         "to blocks so they print cleanly with a 0.4 mm nozzle. A few are prebuilt at 1:200; "
         "build any other model at that scale with `SCALES=\"200\" ./scripts/build.sh models/<category>/<item>`.\n\n" + grid(small))

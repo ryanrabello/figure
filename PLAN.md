@@ -12,12 +12,12 @@ architecture-school models, exported as FDM-printable STLs.
 | Dimensions | US standards (inches in source, converted to mm) |
 | Detail | Scale-driven: abstract/blocky at 1:200 & 1:100, detailed at 1:50 |
 | Labels | Debossed text on the underside of **beds only** (`TWIN`, `TWIN XL`, `FULL`, `QUEEN`, `KING`, `CAL KING`), shortened when space is tight (`T`, `TXL`, `F`, `Q`, `K`, `CK`) |
-| People | Stylized faceless silhouettes on a base disc, all support-free; `@supports: tree` marks any future pose that needs supports |
+| People | Stylized faceless silhouettes on a base disc, all support-free; `@supports: tree` marks any future pose that needs supports. Seated/lying poses match the seat heights of the collection's furniture; swimmers/floats are cut at the waterline. Dogs from `lib/dog.scad` |
 | Edges | Every edge chamfered (`cbox()`/`ccyl()`) |
-| Modularity | Shelving prints empty; books, decor and pallet loads drop in. Kits (`@parts`) export one STL per part: stacking trees, arena grid tile + peg-in wall |
+| Modularity | Shelving prints empty; books, decor and pallet loads drop in. Kits (`@parts`) export one STL per part: stacking trees, arena grid tile + peg-in wall, modular sectional, card table set |
 | Directives | `.scad` comment lines: `@name`, `@scales`, `@parts`, `@supports` |
 | Output | Source + prebuilt STLs committed; individual items only (no plate bundles) |
-| Docs | README: hand-written intro, then a generated image grid per category (1:50 renders), mix & match scenes, small-scale (1:200) examples, link to `docs/EXTERNAL_MODELS.md` |
+| Docs | README: hand-written intro, then a generated image grid per category (1:50 renders), mix & match scenes, seated-fit renders, small-scale (1:200) examples, link to `docs/EXTERNAL_MODELS.md` |
 
 ## Printability rules (0.4 mm nozzle)
 - Minimum wall / feature: **0.8 mm** (2 perimeters). Anything thinner is thickened
@@ -30,8 +30,8 @@ architecture-school models, exported as FDM-printable STLs.
 - Legs at small scales become solid plinths/skirts.
 
 ## Catalog
-Current: 133 models (residential 25, kitchen & bath 13, people & entourage 22,
-decor 17, school 17, arena 12, office/industrial 27). The v1 list below was the
+Current: 210 models (residential 44, kitchen & bath 13, people & entourage 53,
+decor 19, school 17, arena 12, gym 13, pool & patio 12, office/industrial 27). The v1 list below was the
 starting point; see the README for everything.
 
 ### v1
@@ -51,7 +51,8 @@ partition, filing cabinet, pallet rack, pallet, workbench, forklift.
 ## Repo layout
 Each model gets its own folder holding everything for it:
 ```
-lib/                              shared modules: scale(), min-feature clamp, bed label, detail switch
+lib/                              shared modules: scale(), min-feature clamp, bed label, detail switch;
+                                  people.scad + people_p1/p2/p3.scad (poses), dog.scad
 models/<category>/<item>/
   <item>.scad                     parametric source (real-world inches)
   <item>_1-200.stl                abstract
@@ -62,6 +63,7 @@ models/<category>/<item>/
 scripts/build.sh                  exports STLs + PNGs, regenerates README below <!-- GENERATED -->
 scripts/check.py                  printability check (watertight, one body, flat bottom, overhangs)
 scripts/scenes.py                 renders docs/scenes/*.png (mix & match shelves)
+docs/scenes/seated_*.png          static seated-fit renders (not made by scenes.py)
 docs/EXTERNAL_MODELS.md           links-only list of other people's STLs
 README.md
 CLAUDE.md
