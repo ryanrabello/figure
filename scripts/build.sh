@@ -57,6 +57,8 @@ CATS = [("residential", "Residential"),
         ("decor", "Shelf Decor & Accessories"),
         ("school", "School"),
         ("arena", "Tactical Arena"),
+        ("gym", "Gym"),
+        ("pool", "Pool & Patio"),
         ("office_industrial", "Office, Commercial & Industrial")]
 COLS = 4
 

@@ -46,7 +46,7 @@ Full design decisions live in `PLAN.md`; read it before adding models.
 - `scripts/scenes.py` renders the "Mix & match" shelf scenes to `docs/scenes/`
   (delete `.scene_cache/` first if shelving/decor/pallet models changed).
 - `docs/EXTERNAL_MODELS.md`: links-only list of other people's STLs.
-- Categories: residential, kitchen_bath, people_entourage, decor, school, arena,
+- Categories: residential, kitchen_bath, people_entourage, decor, school, arena, gym, pool,
   office_industrial (titles/order in build.sh's `CATS`). Arena props are ORIGINAL designs, never replicas of any game's assets.
 - README: image grid grouped by category (HTML table, image + name in one cell,
   name links to the model folder), showing 1:50 previews only, plus a short
